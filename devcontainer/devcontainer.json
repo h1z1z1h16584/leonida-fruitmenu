@@ -1,0 +1,6 @@
+{
+  "name": "leonida-app",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "containerEnv": { "PS5_PAYLOAD_SDK": "/opt/ps5-payload-sdk" },
+  "postCreateCommand": "bash setup.sh"
+}
