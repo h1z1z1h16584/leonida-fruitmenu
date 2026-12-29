@@ -15,7 +15,7 @@ jobs:
     env:
       PS5_PAYLOAD_SDK: /opt/ps5-payload-sdk
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up the SDK and FruitBasket
         run: |
