@@ -1,0 +1,35 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    env:
+      PS5_PAYLOAD_SDK: /opt/ps5-payload-sdk
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up the SDK and FruitBasket
+        run: |
+          rm -rf FruitBasket
+          bash setup.sh
+
+      - name: Test
+        run: bash build.sh test
+
+      - name: Build
+        run: bash build.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: leonida-elf
+          path: out/*.elf
+          if-no-files-found: error
